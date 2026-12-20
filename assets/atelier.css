@@ -165,3 +165,4 @@
   .atelier .card__media{aspect-ratio:4/5}
 }
 @media (prefers-reduced-motion:reduce){.atelier .marquee__track{animation:none}.fx .rv{opacity:1;transform:none;transition:none}}
+.atelier .hero::before{opacity:.12}

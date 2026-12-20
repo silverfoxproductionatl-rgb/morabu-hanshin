@@ -320,3 +320,8 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 .cta__tel{margin-top:10px;font-size:18px}.cta__tel a{color:#fff;font-weight:800;font-size:26px;text-decoration:none;letter-spacing:.02em}
 .cta__btns{display:flex;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.csr--5{grid-template-columns:repeat(2,1fr)}.csr--2{grid-template-columns:1fr}.rnews__grid{grid-template-columns:1fr}.rnews li{flex-direction:column;gap:2px}.rnews time{flex:0 0 auto}.cta__btns .btn{width:100%;text-align:center}}
+
+/* hero faint Kobe port backdrop */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/kobe.webp) center bottom/cover no-repeat;opacity:.2;pointer-events:none}
+.hero__grid{position:relative}
