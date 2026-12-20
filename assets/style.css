@@ -325,3 +325,8 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 .hero{position:relative;overflow:hidden;isolation:isolate}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/kobe.webp) center bottom/cover no-repeat;opacity:.38;pointer-events:none}
 .hero__grid{position:relative}
+.want{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,64px);align-items:center}
+.want__txt h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px}
+.want__txt .section__lead{margin:0 0 22px;text-align:left}
+.want__img img{width:100%;height:auto;border-radius:var(--r,12px);display:block;aspect-ratio:3/2;object-fit:cover;object-position:60% 30%;mix-blend-mode:multiply;border-radius:0}
+@media(max-width:900px){.want{grid-template-columns:1fr}}
