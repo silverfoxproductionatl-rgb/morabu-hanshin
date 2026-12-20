@@ -219,3 +219,44 @@
     if (Math.abs(acc) > 110) { go(acc > 0 ? 1 : -1); acc = 0; accT = now + 400; }
   }, { passive: false });
 })();
+
+/* ---------- client list cube ---------- */
+(function () {
+  var root = document.querySelector('[data-ccube]');
+  if (!root) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cube = root.querySelector('.ccube__cube'), stage = root.querySelector('.ccube__stage');
+  var faces = [].slice.call(root.querySelectorAll('.ccube__face')), tabs = [].slice.call(root.querySelectorAll('.ccube__tab'));
+  var n = faces.length, cur = 0, turn = 0, timer = null, held = false, W = 0;
+  function layout() {
+    W = stage.clientWidth;
+    var h = 0;
+    faces.forEach(function (f) { f.style.height = 'auto'; h = Math.max(h, f.offsetHeight); });
+    faces.forEach(function (f, i) { f.style.height = h + 'px'; f.style.transform = 'rotateY(' + (i * 360 / n) + 'deg) translateZ(' + (W / 2 / Math.tan(Math.PI / n)) + 'px)'; });
+    stage.style.height = h + 'px';
+    apply(true);
+  }
+  function apply(instant) {
+    var r = W / 2 / Math.tan(Math.PI / n);
+    cube.style.transition = (instant || reduce) ? 'none' : '';
+    cube.style.transform = 'translateZ(' + (-r) + 'px) rotateY(' + (-turn * 360 / n) + 'deg)';
+    cur = ((turn % n) + n) % n;
+    faces.forEach(function (f, i) { f.setAttribute('aria-hidden', i === cur ? 'false' : 'true'); });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === cur ? 'true' : 'false'); });
+  }
+  function go(to) {
+    var d = ((to - cur) % n + n) % n; if (d > n / 2) d -= n;
+    turn += d; apply();
+  }
+  function start() { stop(); if (reduce || held) return; timer = setInterval(function () { turn += 1; apply(); }, 4200); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); start(); }); });
+  ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { root.addEventListener(ev, function () { held = true; stop(); }, { passive: true }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { root.addEventListener(ev, function () { held = false; start(); }); });
+  root.addEventListener('touchend', function () { setTimeout(function () { held = false; start(); }, 6000); }, { passive: true });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  root.classList.add('is-3d');
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  layout(); start();
+})();
