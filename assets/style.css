@@ -397,3 +397,11 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 .ccube.is-3d .ccube__cube{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.65,0,.25,1)}
 .ccube.is-3d .ccube__face{position:absolute;left:0;top:0;width:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 10px 30px rgba(0,40,90,.10)}
 @media(max-width:700px){.ccube__face{padding:18px 16px}.ccube__row ul{columns:1}.ccube__tab{padding:8px 12px;font-size:13px}}
+
+.ccube__face--logos .logos{grid-template-columns:repeat(6,1fr);gap:10px}
+.ccube__face--logos .logos li{height:78px;padding:14px 16px}
+.ccube__face--logos .note{text-align:center;margin:14px 0 0}
+.ccube.is-3d .ccube__stage{max-width:940px;perspective:2400px;touch-action:pan-y;cursor:grab}
+.ccube.is-3d .ccube__stage:active{cursor:grabbing}
+@media(max-width:1000px){.ccube__face--logos .logos{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.ccube__face--logos .logos{grid-template-columns:repeat(3,1fr);gap:6px}.ccube__face--logos .logos li{height:60px;padding:8px}}

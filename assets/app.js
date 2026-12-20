@@ -248,13 +248,21 @@
     var d = ((to - cur) % n + n) % n; if (d > n / 2) d -= n;
     turn += d; apply();
   }
-  function start() { stop(); if (reduce || held) return; timer = setInterval(function () { turn += 1; apply(); }, 4200); }
+  function start() { stop(); if (reduce || held) return; timer = setInterval(function () { turn += 1; apply(); }, 5500); }
   function stop() { if (timer) { clearInterval(timer); timer = null; } }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); start(); }); });
   ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { root.addEventListener(ev, function () { held = true; stop(); }, { passive: true }); });
   ['mouseleave', 'focusout'].forEach(function (ev) { root.addEventListener(ev, function () { held = false; start(); }); });
   root.addEventListener('touchend', function () { setTimeout(function () { held = false; start(); }, 6000); }, { passive: true });
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+  var sx = null, sy = null, moved = false;
+  stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; held = true; stop(); });
+  stage.addEventListener('pointerup', function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) { turn += dx < 0 ? 1 : -1; apply(); }
+  });
+  stage.addEventListener('pointercancel', function () { sx = null; });
   root.classList.add('is-3d');
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 120); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
