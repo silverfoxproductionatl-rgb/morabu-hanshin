@@ -127,3 +127,7 @@
 }
 
 @media(max-width:900px){.fluent .hero__grid{width:min(100% - 32px,var(--wrap))}}
+.fluent .cta__btns .btn--light{background:#fff;color:var(--blue);border-color:#fff}
+.fluent .cta__btns .btn--light:hover{background:#e6eef8;color:var(--blue)}
+.fluent .cta__btns .btn--ghost{background:transparent;color:#fff;border-color:#fff}
+.fluent .cta__btns .btn--ghost:hover{background:#fff;color:var(--blue)}
