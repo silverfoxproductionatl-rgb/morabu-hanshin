@@ -275,3 +275,5 @@ body.is-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 }
 
 h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
+
+.nav__burger em{display:none}
