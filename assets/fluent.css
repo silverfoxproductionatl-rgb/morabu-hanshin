@@ -133,3 +133,9 @@
 .fluent .cta__btns .btn--ghost:hover{background:#fff;color:var(--blue)}
 .fluent .hero::before{opacity:.45}
 .fluent .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(233,238,251,.7) 0%,rgba(233,238,251,.15) 55%,rgba(233,238,251,0) 100%);pointer-events:none}
+
+@media(max-width:900px){
+  .fluent .hero__photo{order:0}
+  .fluent .hero::before{opacity:.8}
+  .fluent .hero::after{background:linear-gradient(180deg,rgba(233,238,251,1) 0%,rgba(233,238,251,.9) 34%,rgba(233,238,251,0) 72%)}
+}
