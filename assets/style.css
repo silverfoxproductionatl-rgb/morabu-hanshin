@@ -346,3 +346,30 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 .vid__btn{display:inline-block;margin-top:12px;font-size:14px;color:#0057a6}
 @media(max-width:900px){.vids{grid-template-columns:1fr}.vid__play{width:56px;height:56px;margin:-28px 0 0 -28px}.vid__play::before{left:22px;top:16px;border-width:12px 0 12px 19px}}
 @media(prefers-reduced-motion:reduce){.vid,.vid__thumb img{transition:none}}
+
+/* why: plain info blocks (no card expand) */
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap,24px) clamp(28px,5vw,64px)}
+.why__item{border-top:3px solid var(--navy);padding-top:16px}
+.why__no{display:block;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--navy);opacity:.7}
+.why__item h3{font-size:clamp(18px,2vw,22px);margin:6px 0 10px;color:var(--ink)}
+.why__item p{margin:0;line-height:1.9}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+/* know: last row centered */
+.know{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.know .card{grid-column:span 2}
+.know .card:nth-child(4){grid-column:2/span 2}
+.know .card:nth-child(5){grid-column:4/span 2}
+@media(max-width:900px){.know{grid-template-columns:repeat(4,minmax(0,1fr))!important}.know .card{grid-column:span 2}.know .card:nth-child(4){grid-column:span 2}.know .card:nth-child(5){grid-column:2/span 2}}
+
+/* csr photo cards */
+.csr--photo{grid-template-columns:repeat(3,1fr)}
+.pcard{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;color:inherit;text-decoration:none;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s}
+.pcard:hover,.pcard:focus-visible{box-shadow:var(--shadow-h);transform:translateY(-3px)}
+.pcard__media{display:block;aspect-ratio:3/2;overflow:hidden}
+.pcard__media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.pcard:hover img{transform:scale(1.04)}
+.pcard__body{display:block;padding:16px 20px 20px}
+.pcard__body strong{display:block;font-size:17px;color:var(--navy)}
+.pcard__body b{display:block;margin-top:8px;font-size:14px;color:var(--navy);font-weight:600}
+@media(max-width:760px){.csr--photo{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.pcard,.pcard__media img{transition:none}}
