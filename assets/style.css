@@ -405,3 +405,24 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 .ccube.is-3d .ccube__stage:active{cursor:grabbing}
 @media(max-width:1000px){.ccube__face--logos .logos{grid-template-columns:repeat(4,1fr)}}
 @media(max-width:700px){.ccube__face--logos .logos{grid-template-columns:repeat(3,1fr);gap:6px}.ccube__face--logos .logos li{height:60px;padding:8px}}
+
+/* cube v3: no tabs, dots + arrows + swipe hint */
+.ccube__face{display:flex;flex-direction:column;justify-content:center}
+.ccube__face--names ul{list-style:none;margin:0;padding:0;columns:2;column-gap:36px}
+.ccube__face--names li{padding:4px 0;font-size:15px;break-inside:avoid}
+.ccube__dots{display:flex;gap:10px;justify-content:center;margin:20px 0 0}
+.ccube__dot{width:10px;height:10px;border-radius:50%;border:0;background:#c5d3e3;cursor:pointer;padding:0;transition:background .25s,transform .25s}
+.ccube__dot[aria-pressed="true"]{background:#0057a6;transform:scale(1.35)}
+.ccube__arrow{display:none;position:absolute;top:50%;z-index:5;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.95);color:#0057a6;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 4px 14px rgba(0,40,90,.18)}
+.ccube__arrow--prev{left:-22px}.ccube__arrow--next{right:-22px}
+.ccube.is-3d .ccube__arrow{display:block}
+.ccube__swipe{display:none}
+.ccube.is-3d .ccube__swipe{display:flex;position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:6;align-items:center;gap:12px;padding:8px 18px;border-radius:999px;background:rgba(0,87,166,.92);color:#fff;font-size:14px;pointer-events:none;opacity:0;transition:opacity .4s}
+.ccube__swipe span{font-size:22px;line-height:1}
+.ccube.is-3d .is-tease .ccube__swipe{opacity:1;animation:swipehint 1.2s ease-in-out infinite}
+@keyframes swipehint{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) scale(1.06)}}
+@media(max-width:1000px){.ccube__arrow--prev{left:6px}.ccube__arrow--next{right:6px}.ccube__arrow{width:38px;height:38px;margin-top:-19px;font-size:22px}}
+@media(max-width:700px){.ccube__face--names ul{columns:1}.ccube__face--names li{font-size:13px;padding:3px 0}}
+@media(prefers-reduced-motion:reduce){.ccube__swipe{display:none!important}}
+.ccube.is-3d .ccube__stage.is-drag{cursor:grabbing}
+@media(min-width:1001px){.ccube__face--logos .logos li{height:92px}.ccube__face--logos .logos{gap:12px}}
