@@ -323,5 +323,5 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 
 /* hero faint Kobe port backdrop */
 .hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/kobe.webp) center bottom/cover no-repeat;opacity:.2;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url(img/kobe.webp) center bottom/cover no-repeat;opacity:.38;pointer-events:none}
 .hero__grid{position:relative}

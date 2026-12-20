@@ -141,4 +141,4 @@
   .pop .phero__photo{max-width:420px}
 }
 @media (prefers-reduced-motion:reduce){.marquee__track,.pop .hero__photo::after{animation:none}.pop .card,.pop .btn,.pop .hero__photo{transition:none}}
-.pop .hero::before{opacity:.12}
+.pop .hero::before{opacity:.22}
