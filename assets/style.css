@@ -290,3 +290,9 @@ h1,h2,h3,.hero__lead,.card__title,.card__sum{word-break:auto-phrase}
 
 .btn.btn--recruit{background:var(--green);border-color:var(--green);color:#fff}
 .btn.btn--recruit:hover{background:var(--green-d);border-color:var(--green-d)}
+
+.csr{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin:0;padding:0}
+.csr__card{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:18px 22px;background:#fff;border:1px solid var(--line);border-radius:var(--r);color:var(--navy);font-weight:700;text-decoration:none;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.csr__card:hover{box-shadow:var(--shadow-h);transform:translateY(-2px)}
+.csr__card i{font-style:normal;color:var(--green-d)}
+@media(max-width:760px){.csr{grid-template-columns:1fr;gap:12px}.csr__card{min-height:68px}}
