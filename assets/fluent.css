@@ -20,7 +20,7 @@
 /* hero banner: pale gradient, text left, rounded photo right */
 .fluent .hero{background:linear-gradient(120deg,#e9eefb 0%,#dfe9f7 45%,#eaf3f8 100%);color:var(--ink)}
 .fluent .hero__grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:min(78svh,640px);gap:clamp(28px,5vw,72px)}
-.fluent .hero__kicker{display:inline-block;align-self:start;background:#5c2d91;color:#fff;border-radius:4px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.04em}
+.fluent .hero__kicker{display:inline-block;align-self:start;background:var(--blue);color:#fff;border-radius:4px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.04em}
 .fluent .hero h1{font-size:clamp(28px,3.6vw,46px);line-height:1.4;font-weight:600;text-wrap:balance}
 .fluent .hero__lead{color:#35353c;font-size:clamp(15px,1.4vw,17px);max-width:32em}
 .fluent .hero__photo::before{display:none}
@@ -48,7 +48,7 @@
 .fluent .stats li{border:1px solid var(--line);border-radius:var(--r);padding:28px 12px;background:var(--tint)}
 .fluent .stats strong{color:var(--blue);font-weight:600}
 .fluent .news{border-color:var(--line)}
-.fluent .news__h{background:#5c2d91;border-radius:4px;font-weight:600}
+.fluent .news__h{background:var(--blue);border-radius:4px;font-weight:600}
 
 /* sections */
 .fluent .section{padding:clamp(56px,7vw,96px) 0}
